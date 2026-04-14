@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebServer - 注册</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar__inner">
+      <a class="brand" href="/index.html">
+        <span class="brand__mark"></span>
+        <span>WebServer</span>
+      </a>
+      <nav class="nav">
+        <a href="/index.html">首页</a>
+        <a href="/gallery.html">画廊</a>
+        <a class="is-active" href="/register.html">注册</a>
+        <a href="/login.html">登录</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell section">
+    <div class="form-shell panel">
+      <div class="panel__body">
+        <h1 class="section__title">注册</h1>
+        <p class="note">提交后端会先查重，再写入 `user` 表。</p>
+        <form class="form" method="post" action="/register">
+          <div class="field">
+            <label for="username">用户名</label>
+            <input id="username" name="username" type="text" autocomplete="username" required>
+          </div>
+          <div class="field">
+            <label for="password">密码</label>
+            <input id="password" name="password" type="password" autocomplete="new-password" required>
+          </div>
+          <button class="button button--primary" type="submit">注册</button>
+        </form>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

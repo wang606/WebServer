@@ -11,6 +11,7 @@ class Timer {
 public:
     explicit Timer(std::chrono::seconds timeout); 
     void refresh(int fd); 
+    void remove(int fd); 
     std::vector<int> expire(std::chrono::steady_clock::time_point now); 
 
 private:

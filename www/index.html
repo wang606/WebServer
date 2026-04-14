@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebServer - 首页</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar__inner">
+      <a class="brand" href="/index.html">
+        <span class="brand__mark"></span>
+        <span>WebServer</span>
+      </a>
+      <nav class="nav">
+        <a class="is-active" href="/index.html">首页</a>
+        <a href="/gallery.html">画廊</a>
+        <a href="/register.html">注册</a>
+        <a href="/login.html">登录</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero__grid">
+        <div class="panel">
+          <div class="panel__body">
+            <div class="kicker">Linux 高性能 WebServer</div>
+            <h1 class="title">静态资源、表单和数据库登录的一体化演示站点</h1>
+            <p class="lead">
+              这个站点用于验证你的 WebServer 是否能够稳定处理 HTTP/1.1 请求、静态文件传输、图片和视频输出，以及注册/登录表单的 POST 提交。
+            </p>
+            <div class="actions">
+              <a class="button button--primary" href="/gallery.html">进入画廊</a>
+              <a class="button" href="/register.html">创建账号</a>
+              <a class="button" href="/login.html">用户登录</a>
+            </div>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <p class="stat__value">HTTP</p>
+            <p class="stat__label">支持 GET / POST，静态文件响应走 sendfile。</p>
+          </div>
+          <div class="stat">
+            <p class="stat__value">MySQL</p>
+            <p class="stat__label">注册与登录通过连接池完成查重、插入和校验。</p>
+          </div>
+          <div class="stat">
+            <p class="stat__value">Media</p>
+            <p class="stat__label">画廊页包含图片与视频，用来测试大文件传输。</p>
+          </div>
+          <div class="stat">
+            <p class="stat__value">epoll</p>
+            <p class="stat__label">主线程事件循环配合线程池处理请求和响应。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section__title">站点说明</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>首页</h3>
+          <p>介绍这个 WebServer 的能力，并提供进入画廊、注册和登录的入口。</p>
+        </article>
+        <article class="card">
+          <h3>画廊</h3>
+          <p>展示多张图片和一个视频文件，用于检验静态资源输出和 MIME 类型处理。</p>
+        </article>
+        <article class="card">
+          <h3>认证</h3>
+          <p>注册与登录表单会提交到后端，并由 SQL 连接池完成数据库交互。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

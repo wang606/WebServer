@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebServer - 画廊</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar__inner">
+      <a class="brand" href="/index.html">
+        <span class="brand__mark"></span>
+        <span>WebServer</span>
+      </a>
+      <nav class="nav">
+        <a href="/index.html">首页</a>
+        <a class="is-active" href="/gallery.html">画廊</a>
+        <a href="/register.html">注册</a>
+        <a href="/login.html">登录</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell section">
+    <h1 class="section__title">画廊</h1>
+    <p class="note">这里放了几张图片和一个视频，用于测试你的服务端对静态图片、视频资源和大文件的传输能力。</p>
+
+    <div class="gallery" style="margin-top: 20px;">
+      <figure class="media">
+        <img src="/images/image1.jfif" alt="画廊图片 1">
+        <figcaption class="media__caption">image1.jfif</figcaption>
+      </figure>
+      <figure class="media">
+        <img src="/images/image2.jfif" alt="画廊图片 2">
+        <figcaption class="media__caption">image2.jfif</figcaption>
+      </figure>
+      <figure class="media">
+        <img src="/images/image3.jfif" alt="画廊图片 3">
+        <figcaption class="media__caption">image3.jfif</figcaption>
+      </figure>
+      <figure class="media">
+        <img src="/images/image4.jfif" alt="画廊图片 4">
+        <figcaption class="media__caption">image4.jfif</figcaption>
+      </figure>
+      <figure class="media">
+        <img src="/images/image5.jfif" alt="画廊图片 5">
+        <figcaption class="media__caption">image5.jfif</figcaption>
+      </figure>
+      <figure class="media">
+        <img src="/images/image6.jfif" alt="画廊图片 6">
+        <figcaption class="media__caption">image6.jfif</figcaption>
+      </figure>
+      <figure class="media" style="grid-column: 1 / -1;">
+        <video controls preload="metadata" src="/video/Never-Gonna-Give-You-Up_1080p.mp4"></video>
+        <figcaption class="media__caption">Never-Gonna-Give-You-Up_1080p.mp4</figcaption>
+      </figure>
+    </div>
+  </main>
+</body>
+</html>
