@@ -5,12 +5,14 @@
 
 ## 亮点
 
-- `epoll` 驱动的主事件循环，适合 Linux 高并发场景。
-- 请求解析采用状态机，支持增量读取，不需要每次把 buffer 复制成临时字符串再全量重解析。
-- 静态文件响应使用 `sendfile`，减少用户态和内核态之间的拷贝。
-- 数据库访问通过 `SqlConnPool` + `SqlConnRAII` 管理，便于控制 MySQL 连接生命周期。
-- 线程池负责耗时工作，主线程保持事件调度和连接管理的轻量化。
-- 提供了可直接访问的静态站点，方便测试图片、视频、表单和 keep-alive。
+- 利用IO复用技术Epoll与线程池实现多线程的Reactor高并发模型；
+- 请求解析采用状态机，支持增量读取解析HTTP请求报文；
+- 静态文件响应使用 `sendfile`，减少用户态和内核态之间的拷贝；
+- 数据库访问通过 `SqlConnPool` + `SqlConnRAII` 管理，便于控制 MySQL 连接生命周期；
+- 线程池负责耗时工作，主线程保持事件调度和连接管理的轻量化；
+- 使用阻塞队列实现异步日志系统，将磁盘 I/O 与请求处理线程解耦；
+- 采用队列+哈希表实现定时器，定时关闭超时非活动连接；
+- 提供了可直接访问的静态站点，方便测试图片、视频、表单和 keep-alive；
 
 ## 技术栈
 
@@ -22,22 +24,6 @@
 - 线程池
 - 定时器/连接超时回收
 - Buffer + 状态机式 HTTP 解析
-
-## 架构概览
-
-服务端采用典型的 Reactor 风格：
-
-1. 主线程创建监听 socket，并注册到 `epoll`。
-2. 新连接到来后，设置非阻塞并加入连接表。
-3. 可读事件交给线程池，读取 buffer 并驱动 `HttpRequest` 状态机。
-4. 解析完成后构建 `HttpResponse`，静态资源使用 `sendfile` 发送。
-5. 超时连接由 `Timer` 定期回收。
-
-HTTP 层的核心设计是“增量解析 + 连接复用”：
-
-- `HttpRequest` 维护请求行、头部、body、keep-alive、content-length 等状态。
-- 当 buffer 中数据不完整时返回 `Incomplete`，下一次继续从状态机中断点推进。
-- POST 表单只解析 `application/x-www-form-urlencoded` body，不再依赖 URL query 参数。
 
 ## 构建
 
